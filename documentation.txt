@@ -66,7 +66,13 @@ Opcodes:
 	00000100 - JMP: PC = A << 8 | B
 	00000101 - AND: reg[S] = reg[A] & reg[B]; sf
 	00000110 - ORR: reg[S] = reg[A] | reg[B]; sf
-	00000111 - XOR: reg[S] = reg[A] ^ reg[B]; sf
-	00001000 - NOR: reg[S] = ~(reg[A] | reg[B]); sf
+	00000111 - NOR: reg[S] = ~(reg[A] | reg[B]); sf
+	00001000 - XOR: reg[S] = reg[A] ^ reg[B]; sf
 	00001001 - BRC: if condition(S) then PC = A << 8 | B
 	00001010 - PRT: show reg[A] on number display
+	00001011 - ADL: reg[S] = reg[A] + B; sf
+	00001100 - SBL: reg[S] = reg[A] - B; sf
+	00001101 - ANL: reg[S] = reg[A] & B; sf
+	00001110 - ORL: reg[S] = reg[A] | B; sf
+	00001111 - NRL: reg[S] = ~(reg[A] | B); sf
+	00010000 - XRL: reg[S] = reg[A] ^ B; sf
