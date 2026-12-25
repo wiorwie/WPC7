@@ -46,7 +46,7 @@ condition(c):
 	0000 - NZ: non-zero flag
 	0001 - Z: zero flag
 	0010 - C: carry out flag
-	0011 - NC: carry out flag
+	0011 - NC: no carry out flag
 	
 notes:
 	-First instruction (idx 0) should be NOP.
