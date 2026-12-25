@@ -4,7 +4,7 @@ Memories:
 	-Registers: 256 values each 8 bit.
 	-IROM: instruction memory. currently uses 12 bit Assembler. Each instruction is 32 bit.
 	-PC: up to 16 bit program counter.
-	
+
 Syntax:
 	-Memory usage: memory_name[address].
 	-Instruction: O, S, A, B.
@@ -17,7 +17,7 @@ Syntax:
 		-Each line of code is made using 4 bytes (O, S, A, B).
 		-Each byte can be represented using decimal (just number), hexadecimal (leading 0x) or opcode (just string, condition opcodes work too).
 		-Decimal negative numbers are allowed (2's complement).
-		
+
 Pipeline:
 	1. PC
 		-program counter is updated.
@@ -41,13 +41,13 @@ Pipeline:
 	10. Execute 4
 		-Bits 6 and 7 are calculated.
 	11. WriteBack
-	
+
 condition(c):
 	0000 - NZ: non-zero flag
 	0001 - Z: zero flag
 	0010 - C: carry out flag
 	0011 - NC: no carry out flag
-	
+
 notes:
 	-First instruction (idx 0) should be NOP.
 	-All hazards are resolved.
@@ -56,13 +56,15 @@ notes:
 costs of operations:
 	-Normal operation: 1
 	-JMP (unconditional branch): 5
-	-BRC (conditional branch): 11
+	-BRC (conditional branch):
+		-did branch: 11
+		-did not branch: 1
 
 Opcodes:
 	00000000 - NOP: no operation
 	00000001 - ADD: reg[S] = reg[A] + reg[B]; sf
 	00000010 - SUB: reg[S] = reg[A] - reg[B]; sf
-	00000011 - LDI: reg[S] = B; sf
+	00000011 - LDI: reg[S] = B
 	00000100 - JMP: PC = A << 8 | B
 	00000101 - AND: reg[S] = reg[A] & reg[B]; sf
 	00000110 - ORR: reg[S] = reg[A] | reg[B]; sf
@@ -76,3 +78,4 @@ Opcodes:
 	00001110 - ORL: reg[S] = reg[A] | B; sf
 	00001111 - NRL: reg[S] = ~(reg[A] | B); sf
 	00010000 - XRL: reg[S] = reg[A] ^ B; sf
+	00010001 - MOV: reg[S] = reg[B]

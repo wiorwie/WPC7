@@ -1,7 +1,0 @@
-NOP
-LDI 1 0 1
-LDI 2 0 0
-BRC C 0 10
-PRT 0 2 0
-ADD 2 2 1
-JMP 0 0 3
