@@ -75,11 +75,15 @@ costs of operations:
 Math unit:
 	-8 bit registers MA, MB
 	-opcodes:
-		000 - NOP: 0
-		001 - MULL: (MA*MB) & 0xff
-		010 - MULH: (MA*MB) >> 8
-		011 - DIV: MA/MB
-		100 - MOD: MA%MB
+		0000 - NOP: 0
+		0001 - MULL: (MA*MB) & 0xff
+		0010 - MULH: (MA*MB) >> 8
+		0011 - DIV: MA/MB
+		0100 - SIN: 128*sin_rad(MA * pi/128) + 128
+		0101 - COS: 128*cos_rad(MA * pi/128) + 128
+		0110 - TAN: idk the format
+		0111 - SQRT: sqrt(MA) (4.4)
+		1000 - MOD: MA%MB
 
 Opcodes:
 	00000000 - NOP: no operation
