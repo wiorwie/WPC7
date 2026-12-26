@@ -15,7 +15,7 @@ Syntax:
 	-sf is short for set flags.
 	-CPU Assembly:
 		-Each line of code is made using 4 bytes (O, S, A, B).
-		-Each byte can be represented using decimal (just number), hexadecimal (leading 0x) or a CPU/GPU/flag opcode (just string).
+		-Each byte can be represented using decimal (just number), hexadecimal (leading 0x) or a CPU/GPU/flag/MTH opcode (just string).
 		-Decimal negative numbers are allowed (2's complement).
 	-GPU Assembly:
 		-same as CPU assembly, except each line is 3 bytes (O, A, B)/
@@ -30,8 +30,10 @@ Pipeline:
 	4. Decode 1
 		-Addresses are input into registers.
 		-Opcode is decoded.
+		-Hazards are detected.
 	5. Decode 2
 		-Registers are read.
+		-Hazards are confirmed and prioritized.
 	6. Prepare
 		-Values from registers may get cancelled due to a hazard.
 	7. Execute 1
@@ -63,6 +65,21 @@ costs of operations:
 	-BRC (conditional branch):
 		-did branch: 11
 		-did not branch: 1
+	-RSH:
+		-hazard (result used in at least one of the following 6 instructions): 8
+		-no hazard: 1
+	-MTH:
+		-hazard (LDM was executed in the last 6 operations): 8
+		-no hazard: 1
+
+Math unit:
+	-8 bit registers MA, MB
+	-opcodes:
+		000 - NOP: 0
+		001 - MULL: (MA*MB) & 0xff
+		010 - MULH: (MA*MB) >> 8
+		011 - DIV: MA/MB
+		100 - MOD: MA%MB
 
 Opcodes:
 	00000000 - NOP: no operation
@@ -84,6 +101,10 @@ Opcodes:
 	00010000 - XRL: reg[S] = reg[A] ^ B; sf
 	00010001 - MOV: reg[S] = reg[B]
 	00010010 - GPL: send instruction (S, A, B) to GPU
+	00010011 - RAN: reg[S] = random 8 bit number; sf
+	00010100 - RSH: reg[S] = reg[A] >> B; sf
+	00010101 - LDM: MA = reg[A]; MB = reg[B]
+	00010110 - MTH: reg[S] = the result of math unit for opcode A; sf
 
 GPU opcodes:
 	00000000 - NOP: no operation
