@@ -92,18 +92,18 @@ notes:
 
 costs of operations:
 	-Normal operation: 1
-	-JMP (unconditional branch): 5
+	-JMP (unconditional branch): 4
 	-BRC (conditional branch):
-		-did branch: 11
+		-did branch: 10
 		-did not branch: 1
 	-RSH:
-		-hazard (result used in at least one of the following 6 instructions): 8
+		-hazard (result used in at least one of the following 6 instructions): 7
 		-no hazard: 1
 	-MTH:
-		-hazard (LDM was executed in the last 6 operations): 8
+		-hazard (LDM was executed in the last 6 operations): 7
 		-no hazard: 1
 	-LOD:
-		-hazard (PTR or RAM was executed in the last 6 operations): 8
+		-hazard (PTR or RAM was executed in the last 6 operations): 7
 		-no hazard: 1
 
 Math unit:
